@@ -42,6 +42,6 @@ export class AdminAuthStrategy implements IAuthStrategy {
             expiresIn: '90d',
         });
 
-        return { token, user: { id: admin._id, name: admin.name, email: admin.email, role: 'Admin' } };
+        return { token, user: { id: admin._id.toString(), name: admin.name, email: admin.email, role: 'Admin' } };
     }
 }

@@ -3,7 +3,7 @@ import { User, Doctor, FoodItem, NutritionAnalytics, AdminStats, DietPlan, Sessi
 export const mockUsers: User[] = [
   {
     id: '1',
-    name: 'Arjun Kumar',
+    name: 'Vaishnavi',
     email: 'arjun.kumar@example.com',
     phone: '+91 9876543210',
     abhaId: 'ABHA-1234-5678-9012',

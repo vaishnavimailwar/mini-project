@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Camera, Calendar, User, TrendingUp, Apple, Clock, Star, Heart } from 'lucide-react'
+import { Camera, Calendar, User, TrendingUp, Salad,  Clock, Star, Heart } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { mockUsers, mockDoctors, mockNutritionAnalytics } from '@/lib/data'
@@ -62,7 +62,7 @@ function UserDashboard() {
           <Card className="bg-white border-l-4 border-l-orange-500 hover:shadow-xl transition-all duration-300 cursor-pointer hover:transform hover:scale-105">
             <CardContent className="p-6 text-center">
               <div className="w-12 h-12 mx-auto mb-3 bg-gradient-to-br from-orange-100 to-orange-200 rounded-full flex items-center justify-center">
-                <Apple className="h-8 w-8 text-orange-600" />
+                <Salad className="h-8 w-8 text-orange-600" />
               </div>
               <h3 className="font-semibold text-lg mb-1 text-gray-800">Diet Plans</h3>
               <p className="text-sm text-gray-600">Personalized meal recommendations</p>
@@ -126,7 +126,7 @@ function UserDashboard() {
           <CardHeader>
             <CardTitle className="flex items-center text-gray-800">
               <Heart className="h-5 w-5 mr-2 text-red-500" />
-              Today's Nutrition Overview
+               Todays Nutrition Overview
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -250,7 +250,7 @@ function UserDashboard() {
             <div className="space-y-3">
               <div className="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg bg-gray-50">
                 <div className="w-10 h-10 bg-teal-500 rounded-full flex items-center justify-center">
-                  <Apple className="h-5 w-5 text-white" />
+                  <Salad className="h-5 w-5 text-white" />
                 </div>
                 <div className="flex-1">
                   <div className="font-medium text-sm text-gray-800">Mixed Vegetable Curry</div>
@@ -266,7 +266,7 @@ function UserDashboard() {
               
               <div className="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg bg-gray-50">
                 <div className="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center">
-                  <Apple className="h-5 w-5 text-white" />
+                  <Salad className="h-5 w-5 text-white" />
                 </div>
                 <div className="flex-1">
                   <div className="font-medium text-sm text-gray-800">Quinoa Salad Bowl</div>
@@ -282,7 +282,7 @@ function UserDashboard() {
               
               <div className="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg bg-gray-50">
                 <div className="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center">
-                  <Apple className="h-5 w-5 text-white" />
+                  <Salad className="h-5 w-5 text-white" />
                 </div>
                 <div className="flex-1">
                   <div className="font-medium text-sm text-gray-800">Spiced Lentil Soup</div>
@@ -319,7 +319,7 @@ function UserDashboard() {
 
               <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
                 <div className="flex items-center space-x-2 mb-2">
-                  <Apple className="h-4 w-4 text-green-600" />
+                  <Salad className="h-4 w-4 text-green-600" />
                   <span className="font-medium text-green-800">Diet Tip</span>
                 </div>
                 <p className="text-sm text-green-700">

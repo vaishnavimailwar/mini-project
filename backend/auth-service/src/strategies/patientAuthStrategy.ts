@@ -43,6 +43,15 @@ export class PatientAuthStrategy implements IAuthStrategy {
             expiresIn: '90d',
         });
 
-        return { token, user: { id: patient._id, name: patient.fullName, email: patient.email, role: 'Patient' } };
+        return {
+            token,
+            user: {
+                id: patient._id.toString(),   // <-- FIX HERE
+                name: patient.fullName,
+                email: patient.email,
+                role: 'Patient'
+            }
+        };
+
     }
 }

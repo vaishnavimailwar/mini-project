@@ -34,6 +34,6 @@ export class DoctorAuthStrategy implements IAuthStrategy {
             expiresIn: '90d',
         });
         
-        return { token, user: { id: doctor._id, name: doctor.fullName, email: doctor.email, role: 'Doctor' } };
+        return { token, user: { id: doctor._id.toString(), name: doctor.fullName, email: doctor.email, role: 'Doctor' } };
     }
 }

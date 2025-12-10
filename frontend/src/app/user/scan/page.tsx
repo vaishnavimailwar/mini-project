@@ -8,12 +8,12 @@ import { foodAnalysisService, type FoodAnalysisResponse } from '@/lib/api'
 
 // Fallback data for when API fails
 const fallbackFoodData = {
-  food_detected: "Apple",
+  food_detected: "Salad",
   modern_nutrition: {
-    calories: 52,
-    protein: "0.3g",
-    carbs: "14g",
-    fats: "0.2g",
+    calories: 17,
+    protein: "1.5g",
+    carbs: "3.2g",
+    fats: "0.24g",
     vitamins: ["Vitamin C", "Vitamin K"],
     minerals: ["Potassium", "Manganese"]
   },

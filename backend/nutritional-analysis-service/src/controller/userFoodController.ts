@@ -44,29 +44,30 @@ export const foodAnalysis = async (req: Request, res: Response): Promise<void> =
    - Vipaka (post-digestive effect)
    - Effect on Doshas (Vata, Pitta, Kapha) - each should describe if it increases, decreases, or pacifies
 
-Return ONLY a valid JSON object with this exact structure:
+Return ONLY a valid JSON object in the following structure:
 {
-  "food_detected": "Apple",
+  "food_detected": "<detected food name>",
   "modern_nutrition": {
-    "calories": 52,
-    "protein": "0.3g",
-    "carbs": "14g", 
-    "fats": "0.2g",
-    "vitamins": ["Vitamin C", "Vitamin K"],
-    "minerals": ["Potassium", "Manganese"]
+    "calories": <number>,
+    "protein": "<string with units>",
+    "carbs": "<string with units>",
+    "fats": "<string with units>",
+    "vitamins": ["list of vitamins"],
+    "minerals": ["list of minerals"]
   },
   "ayurvedic_nutrition": {
-    "rasa": "Sweet, Astringent",
-    "guna": "Light, Dry",
-    "virya": "Cooling",
-    "vipaka": "Sweet",
+    "rasa": "<value>",
+    "guna": "<qualities>",
+    "virya": "<heating_or_cooling>",
+    "vipaka": "<post_digestive_effect>",
     "doshaEffect": {
-      "vata": "Pacifies",
-      "pitta": "Pacifies", 
-      "kapha": "May aggravate in excess"
+      "vata": "<effect>",
+      "pitta": "<effect>",
+      "kapha": "<effect>"
     }
   }
 }
+
 
 Do not include any text before or after the JSON. The response must be valid JSON only.`,
           },
