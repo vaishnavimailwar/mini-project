@@ -1,44 +1,36 @@
-# render-compose.yml
+# render.yaml
+# Complete code for all four services running on the Render Free Tier (via bundling)
 
 services:
-  # 1. API Gateway (This will be your main public Web Service)
+  # 1. Combined Backend (API Gateway + Auth + Analysis)
   - type: web
-    name: api-gateway
-    rootDir: backend/api-gateway
-    buildCommand: npm install
-    startCommand: npm run dev
+    name: combined-backend
+    rootDir: backend/api-gateway # The rootDir is now the API Gateway folder
+    
+    # Render will first go to backend/api-gateway, then run these:
+    # Build Command must install dependencies for ALL three services
+    buildCommand: |
+      npm install
+      npm --prefix ../auth-service install
+      npm --prefix ../nutritional-analysis-service install
+    
+    # Start Command runs the 'concurrently' script defined above
+    startCommand: npm run dev 
+    
     env: node
-    plan: starter # Choose an appropriate plan (starter or standard)
-    envVars:
-      - key: PORT # Render requires a PORT environment variable for Web Services
-        value: 10000
-
-  # 2. Auth Service (Background Worker)
-  - type: worker
-    name: auth-service
-    rootDir: backend/auth-service
-    buildCommand: npm install
-    startCommand: npm run dev
-    env: node
-    plan: starter
-
-  # 3. Nutritional Analysis Service (Background Worker)
-  - type: worker
-    name: analysis-service
-    rootDir: backend/nutritional-analysis-service
-    buildCommand: npm install
-    startCommand: npm run dev # Assuming it also has an 'npm run dev' to start
-    env: node
-    plan: starter
-
-  # 4. Frontend (This can be a Static Site or a Web Service if it handles routing)
-  - type: web # Assuming this is a server-rendered or standard Web Service
-    name: frontend
-    rootDir: frontend
-    buildCommand: npm install && npm run build # Best practice to run build for production
-    startCommand: npm run dev # If using a dev server for production (not recommended), or 'npm start' if a production script is available
-    env: node
-    plan: starter
+    plan: free # <--- FREE TIER
     envVars:
       - key: PORT
-        value: 3000 # Use a different port if needed
+        value: 10000 
+    
+  # 2. Frontend Web Service
+  - type: web
+    name: frontend-app
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    startCommand: npm run dev 
+    env: node
+    plan: free # <--- FREE TIER
+    envVars:
+      - key: PORT
+        value: 3000

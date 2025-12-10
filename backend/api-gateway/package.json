@@ -4,9 +4,12 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon --exec ts-node src/index.ts",
     "build": "tsc",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "start-gateway": "npm run dev",
+    "start-auth": "npm --prefix ../auth-service run dev",
+    "start-analysis": "npm --prefix ../nutritional-analysis-service run dev",
+    "dev": "concurrently \"npm run start-gateway\" \"npm run start-auth\" \"npm run start-analysis\""
   },
   "keywords": [],
   "author": "",
@@ -20,6 +23,7 @@
   "dependencies": {
     "@types/cors": "^2.8.19",
     "@types/morgan": "^1.9.10",
+    "concurrently": "^9.2.1",
     "cors": "^2.8.5",
     "dotenv": "^17.2.2",
     "express": "^5.1.0",
