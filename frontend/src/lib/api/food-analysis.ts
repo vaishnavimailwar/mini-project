@@ -80,6 +80,7 @@ class FoodAnalysisService {
   }
 
   // Error handling
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private handleAnalysisError(error: any): Error {
     if (error instanceof ApiError) {
       try {

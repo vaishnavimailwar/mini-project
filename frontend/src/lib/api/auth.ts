@@ -185,6 +185,7 @@ class AuthService {
   }
 
   // Error handling
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private handleAuthError(error: any): Error {
     if (error instanceof ApiError) {
       try {

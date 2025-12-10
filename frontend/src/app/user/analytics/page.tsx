@@ -10,8 +10,11 @@ import { useToastContext } from '@/contexts/ToastContext'
 export default function AnalyticsPage() {
   const [timeFrame, setTimeFrame] = useState<'daily' | 'weekly' | 'monthly'>('weekly')
   const [loading, setLoading] = useState(true)
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [healthMetrics, setHealthMetrics] = useState<any>(null)
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [weeklyData, setWeeklyData] = useState<any[]>([])
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [monthlyData, setMonthlyData] = useState<any[]>([])
   const { error: showError } = useToastContext()
   

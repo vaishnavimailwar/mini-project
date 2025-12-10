@@ -78,6 +78,7 @@ class ApiClient {
 
   async post<T>(
     endpoint: string,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     data?: any,
     options?: RequestInit
   ): Promise<T> {
@@ -90,6 +91,7 @@ class ApiClient {
 
   async put<T>(
     endpoint: string,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     data?: any,
     options?: RequestInit
   ): Promise<T> {
