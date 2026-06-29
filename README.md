@@ -110,19 +110,6 @@ Smart Ayur-Diet
 └── 🛡️ Admin Dashboard
 ```
 
----
-
-## 📷 Screenshots
-
-> *Add screenshots here — Home Page · Patient Dashboard · Doctor Dashboard · Nutrition Analytics · Appointment Booking · Diet Recommendation*
-
-<p align="center">
-  <img src="screenshots/home.png" width="45%" />
-  <img src="screenshots/dashboard.png" width="45%" />
-</p>
-
----
-
 ## 🚀 Roadmap
 
 - [ ] 🍱 AI Food Recognition (image → nutrient breakdown)
